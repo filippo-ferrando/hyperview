@@ -35,13 +35,8 @@ jobs:
 
       - name: Write release notes
         run: |
-          prev=$(git describe --tags --abbrev=0 --match 'v*' "${GITHUB_REF_NAME}^" 2>/dev/null || true)
-          range=${prev:+$prev..}$GITHUB_REF_NAME
-          {
-            echo "## Changes"
-            echo
-            git log --no-merges --pretty='- %s (%h)' "$range"
-          } > release-notes.md
+          git fetch --tags --force
+          scripts/release-notes.sh "$GITHUB_REF_NAME" > release-notes.md
 
       - name: Publish release
         uses: softprops/action-gh-release@v3
@@ -52,3 +47,26 @@ jobs:
           prerelease: ${{ contains(github.ref_name, '-') }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  changelog:
+    needs: release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          # The automatic Actions token can't push to a protected main branch.
+          token: ${{ secrets.LOCAL_TOKEN || github.token }}
+
+      # Rebuilt from every tag each time, so a failed run is fixed by the next one.
+      - name: Update CHANGELOG.md on main
+        run: |
+          git fetch --tags --force
+          scripts/changelog.sh > CHANGELOG.md
+          git add CHANGELOG.md
+          git diff --cached --quiet && exit 0
+          git config user.name "hyperview-release"
+          git config user.email "ferrandodfilippo+hyperview@ik.me"
+          git commit -m "chore(release): changelog for $GITHUB_REF_NAME [skip ci]"
+          git push origin HEAD:main
