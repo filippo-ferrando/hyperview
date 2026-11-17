@@ -1,8 +1,28 @@
 name: CI
 
+# Only changes that can affect the build, the tests or the packages run CI;
+# docs, README, changelog and release scripts don't. Tags are left to the
+# release workflow, which runs the same checks.
 on:
   push:
+    branches: ["**"]
+    paths:
+      - "cmd/**"
+      - "internal/**"
+      - "go.mod"
+      - "go.sum"
+      - "Makefile"
+      - "packaging/**"
+      - ".forgejo/workflows/ci.yml"
   pull_request:
+    paths:
+      - "cmd/**"
+      - "internal/**"
+      - "go.mod"
+      - "go.sum"
+      - "Makefile"
+      - "packaging/**"
+      - ".forgejo/workflows/ci.yml"
 
 permissions:
   contents: read
