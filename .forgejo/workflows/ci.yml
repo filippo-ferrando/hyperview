@@ -29,7 +29,7 @@ permissions:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: docker
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
@@ -45,7 +45,7 @@ jobs:
   bpf:
     # Compiles the eBPF source. The committed object is not diffed: its bytes
     # depend on the clang version, use `make check-bpf` locally for that.
-    runs-on: ubuntu-latest
+    runs-on: docker
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
@@ -59,7 +59,7 @@ jobs:
         run: go build ./...
 
   package:
-    runs-on: ubuntu-latest
+    runs-on: docker
     needs: test
     steps:
       - uses: actions/checkout@v4
