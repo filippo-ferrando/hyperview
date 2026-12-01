@@ -5,16 +5,7 @@ name: CI
 # release workflow, which runs the same checks.
 on:
   push:
-    branches: ["**"]
-    paths:
-      - "cmd/**"
-      - "internal/**"
-      - "go.mod"
-      - "go.sum"
-      - "Makefile"
-      - "packaging/**"
-      - ".forgejo/workflows/ci.yml"
-  pull_request:
+    branches: ["main"]
     paths:
       - "cmd/**"
       - "internal/**"
