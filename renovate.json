@@ -2,5 +2,13 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended"
+  ],
+  "packageRules": [
+    {
+      "description": "upload-artifact v4+ needs GitHub's artifact backend, which Forgejo Actions doesn't provide",
+      "matchPackageNames": ["actions/upload-artifact"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    }
   ]
 }
