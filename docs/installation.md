@@ -52,7 +52,7 @@ To build the same packages yourself, run `make package`. They land in `dist/`.
 
 ## Building from source
 
-You need Go 1.26 or newer. The eBPF object is generated and committed, so a normal build does
+You need Go 1.27 or newer. The eBPF object is generated and committed, so a normal build does
 not need clang.
 
 ```sh

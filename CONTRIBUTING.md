@@ -18,7 +18,7 @@ See also [Troubleshooting](docs/troubleshooting.md).
 
 ## Development setup
 
-You need Go 1.26 or newer. The eBPF object is committed, so building and testing need only Go.
+You need Go 1.27 or newer. The eBPF object is committed, so building and testing need only Go.
 
 ```sh
 make build       # static binary in bin/hyperview

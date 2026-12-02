@@ -17,7 +17,7 @@
 <p align="center">
   <a href="https://git.fferrando.cc/rdfilippo/hyperview/actions?workflow=ci.yml"><img alt="CI" src="https://git.fferrando.cc/rdfilippo/hyperview/actions/workflows/ci.yml/badge.svg?label=ci"></a>
   <a href="https://git.fferrando.cc/rdfilippo/hyperview/releases"><img alt="Release" src="https://img.shields.io/gitea/v/release/rdfilippo/hyperview?gitea_url=https%3A%2F%2Fgit.fferrando.cc&label=release&color=2ea043"></a>
-  <a href="go.mod"><img alt="Go" src="https://img.shields.io/badge/go-1.26-00ADD8?logo=go&logoColor=white"></a>
+  <a href="go.mod"><img alt="Go" src="https://img.shields.io/badge/go-1.27-00ADD8?logo=go&logoColor=white"></a>
   <img alt="Platforms" src="https://img.shields.io/badge/linux%205.8%2B-amd64%20%7C%20arm64-1d2840">
   <a href="LICENSE"><img alt="License: GPL-3.0-or-later" src="https://img.shields.io/badge/license-GPL--3.0--or--later-blue"></a>
 </p>
@@ -81,7 +81,7 @@ sudo pacman -U hyperview-*-x86_64.pkg.tar.zst        # Arch
 sudo apk add --allow-untrusted hyperview_*_x86_64.apk  # Alpine
 ```
 
-Or build from source (Go 1.26+; no clang needed, the eBPF object is committed):
+Or build from source (Go 1.27+; no clang needed, the eBPF object is committed):
 
 ```sh
 make build && sudo make install
