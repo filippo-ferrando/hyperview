@@ -12,7 +12,7 @@ jobs:
   release:
     runs-on: docker
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           # git describe in the Makefile and the release notes need the tags.
           fetch-depth: 0
@@ -52,7 +52,7 @@ jobs:
     needs: release
     runs-on: docker
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: main
           fetch-depth: 0
